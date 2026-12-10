@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Token Launch Radar — peer-anchor-v2</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar" id="topbar">
+        <div class="topbar-main">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" opacity="0.45"></circle>
+                <circle cx="12" cy="12" r="4.5" opacity="0.8"></circle>
+                <path d="M12 12L18.5 5.5" stroke-linecap="round"></path>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title-row">
+                <h1>Token Launch Radar</h1>
+                <span class="version-pill" id="model-badge">peer-anchor-v2</span>
+              </div>
+              <p class="brand-sub" id="snapshot-meta">Loading snapshot metadata…</p>
+            </div>
+          </div>
+
+          <div class="header-kpis" id="header-kpis"></div>
+        </div>
+
+        <div class="constants-bar" id="constants-bar"></div>
+      </header>
+
+      <nav class="tab-bar" aria-label="Dashboard views">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn is-active" id="tab-board" role="tab" aria-selected="true" data-tab="board">
+            Pre-Token Board <span class="tab-count" id="count-board">0</span>
+          </button>
+          <button class="tab-btn" id="tab-live" role="tab" aria-selected="false" data-tab="live">
+            Live-Token Benchmarks <span class="tab-count" id="count-live">0</span>
+          </button>
+        </div>
+        <div class="tab-note">
+          Watchlist multiplier (<strong id="watchlist-boost-note">1.15×</strong>) is a structural curation signal applied uniformly to every watchlisted protocol.
+        </div>
+      </nav>
+
+      <main class="workspace" id="workspace">
+        <section class="panel-view" id="view-board" role="tabpanel" aria-labelledby="tab-board">
+          <div class="controls">
+            <label class="control search-control">
+              <span class="control-label">Search</span>
+              <input id="filter-search" type="search" placeholder="Name, slug, category, chain…" autocomplete="off" />
+            </label>
+
+            <label class="control">
+              <span class="control-label">Category</span>
+              <select id="filter-category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span class="control-label">Chain</span>
+              <select id="filter-chain">
+                <option value="">All chains</option>
+              </select>
+            </label>
+
+            <div class="control slider-control">
+              <div class="slider-head">
+                <span class="control-label">Min TVL</span>
+                <span class="slider-value" id="tvl-readout">$0</span>
+              </div>
+              <input id="filter-tvl" type="range" min="0" max="100" value="0" step="1" />
+            </div>
+
+            <div class="control toggle-control">
+              <span class="control-label">Curation</span>
+              <button type="button" class="toggle-btn" id="filter-watchlist" aria-pressed="false">
+                <span class="toggle-dot"></span>
+                Watchlist only
+              </button>
+            </div>
+
+            <div class="control reset-control">
+              <span class="control-label" id="filter-summary">0 rows</span>
+              <button type="button" class="btn-ghost" id="btn-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="board-layout" id="board-layout">
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data-table" id="board-table">
+                  <thead>
+                    <tr>
+                      <th data-sort="rank" class="num is-sorted asc" tabindex="0">Rank <span class="sort-ind"></span></th>
+                      <th data-sort="name" tabindex="0">Protocol <span class="sort-ind"></span></th>
+                      <th data-sort="category" tabindex="0">Category <span class="sort-ind"></span></th>
+                      <th data-sort="chains" tabindex="0">Chains <span class="sort-ind"></span></th>
+                      <th data-sort="tvl_usd" class="num" tabindex="0">TVL <span class="sort-ind"></span></th>
+                      <th data-sort="change_7d" class="num" tabindex="0">7d Chg <span class="sort-ind"></span></th>
+                      <th data-sort="age_days" class="num" tabindex="0">Age <span class="sort-ind"></span></th>
+                      <th data-sort="implied_value_usd" class="num" tabindex="0">Implied Value <span class="sort-ind"></span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="board-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="board-empty">
+                No protocols match the active filters.
+              </div>
+            </div>
+
+            <aside class="detail-drawer hidden" id="detail-drawer" aria-label="Protocol detail inspector">
+              <div class="detail-inner" id="detail-content"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel-view hidden" id="view-live" role="tabpanel" aria-labelledby="tab-live">
+          <div class="live-summary" id="live-summary"></div>
+          <div class="controls live-controls">
+            <label class="control search-control">
+              <span class="control-label">Search live benchmarks</span>
+              <input id="live-search" type="search" placeholder="Filter live-token protocols…" autocomplete="off" />
+            </label>
+            <label class="control">
+              <span class="control-label">Category</span>
+              <select id="live-category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <div class="control reset-control">
+              <span class="control-label" id="live-summary-count">0 live tokens</span>
+            </div>
+          </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table" id="live-table">
+                <thead>
+                  <tr>
+                    <th data-live-sort="index" class="num is-sorted asc" tabindex="0"># <span class="sort-ind"></span></th>
+                    <th data-live-sort="name" tabindex="0">Protocol <span class="sort-ind"></span></th>
+                    <th data-live-sort="category" tabindex="0">Category <span class="sort-ind"></span></th>
+                    <th data-live-sort="chains" tabindex="0">Chains <span class="sort-ind"></span></th>
+                    <th data-live-sort="tvl_usd" class="num" tabindex="0">TVL <span class="sort-ind"></span></th>
+                    <th data-live-sort="mcap_usd" class="num" tabindex="0">Market Cap <span class="sort-ind"></span></th>
+                    <th data-live-sort="mc_tvl" class="num" tabindex="0">MC / TVL <span class="sort-ind"></span></th>
+                    <th data-live-sort="change_7d" class="num" tabindex="0">7d Chg <span class="sort-ind"></span></th>
+                  </tr>
+                </thead>
+                <tbody id="live-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
