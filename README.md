@@ -1,9 +1,10 @@
 # Token Launch Radar
 
-A make.fun token-radar-01 entry: it reads a sealed snapshot of the DeFi protocol
-universe (758 protocols from DefiLlama), ranks the protocols most likely to launch
-a token by implied pre-token value, and renders a dashboard with the full model
-arithmetic, peer sets and a farm plan for the top of the board.
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/aladewealth/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/aladewealth/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+A [make.fun](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) "Build the best token launch radar" entry: it reads a sealed snapshot of the DeFi protocol universe (758 protocols from DefiLlama), ranks the protocols most likely to launch a token by implied pre-token value, and renders a dashboard with the full model arithmetic, peer sets and a farm plan for the top of the board.
 
 ## The model: peer-anchor-v2
 
@@ -17,8 +18,8 @@ peer anchor.
 
 ## Run it
 
-```
-node main.ts --input input/snapshot.json        # writes board.json, data.js, dashboard/, dossier.json
+```sh
+node main.ts --input input/snapshot.json
 ```
 
 The board gate checks ranks, watchlist coverage, farm steps and the dossier's
@@ -34,3 +35,7 @@ shape before anything is written.
 - `docs/build-transcripts/` - copies of the coding sessions' plan logs
 
 Built with the Antigravity CLI (Gemini 4 Hydrogen High) driving Node 22.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
